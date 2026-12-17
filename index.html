@@ -93,7 +93,7 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 <button id="a-sell" aria-pressed="true" data-a="sell">I’m selling</button><button id="a-buy" aria-pressed="false" data-a="buy">I’m buying</button><button id="a-adv" aria-pressed="false" data-a="adv">I’m an adviser</button>
 </div>
 <h1 id="h1">Bring the right buyers. Prove the right price. Close a sale that holds.</h1>
-<p class="lede" id="lede">Aldes has brought owners and buyers together since 1979 and runs the campaign that makes them compete. Glidepath builds the numbers, the story and the plan a buyer and their bank can test. One mandate, one team.</p>
+<p class="lede" id="lede">You built it over years and you sell it once. Aldes keeps the sale quiet and puts it in front of serious buyers. Glidepath builds the numbers a buyer and their bank can test. You get one team, and a price you can stand behind.</p>
 <div class="cta"><a class="btn b1" id="cta1" href="#check">Check how ready you are</a><a class="btn b2" href="#contact">Book a free valuation</a></div>
 </div>
 <div class="lanes" aria-label="The joint sale journey">
@@ -104,7 +104,7 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 </div>
 </div>
 <div class="w"><div class="stats">
-<div><b>1979</b>Aldes, founded</div><div><b>50+</b>outlets in South Africa and Namibia</div><div><b>3,144</b>buyer NDAs signed in the last 12 months</div><div><b>PPRA</b>registered brokers</div><div><b>25+ yrs</b>Glidepath operating and deal leadership</div>
+<div><b>Free</b>no-obligation valuation: know your number first</div><div><b>Quiet</b>buyers sign an NDA before they learn your name</div><div><b>Serious</b>buyers vetted before they meet you</div><div><b>Proven</b>numbers a buyer’s bank can credit-approve</div><div><b>Yours</b>one team beside you, first call to handover</div>
 </div></div>
 </section>
 
@@ -420,7 +420,7 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 <script>
 {
 const $=i=>document.getElementById(i);
-const aud={sell:["Bring the right buyers. Prove the right price. Close a sale that holds.","Aldes has brought owners and buyers together since 1979 and runs the campaign that makes them compete. Glidepath builds the numbers, the story and the plan a buyer and their bank can test. One mandate, one team.","Check how ready you are","#check"],
+const aud={sell:["Bring the right buyers. Prove the right price. Close a sale that holds.","You built it over years and you sell it once. Aldes keeps the sale quiet and puts it in front of serious buyers. Glidepath builds the numbers a buyer and their bank can test. You get one team, and a price you can stand behind.","Check how ready you are","#check"],
 buy:["Buy a business with the numbers already tested.","Register with Aldes to see exclusive businesses before they go online. On the larger mandates you get a Glidepath pack: normalised earnings, a model and a data room your bank can work from, and a plan you can run from day one.","See what’s in the pack","#pack"],
 adv:["Your client’s sale, run properly and funded.","Accountants, attorneys, bankers and business-rescue practitioners: refer a client thinking of selling. They get the Aldes network and process, a bankable Glidepath pack, and you are kept informed throughout. Aldes remunerates referrals.","See how a sale runs","#how"]};
 document.querySelectorAll('.aud button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.aud button').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=aud[b.dataset.a];$('h1').textContent=a[0];$('lede').textContent=a[1];$('cta1').textContent=a[2];$('cta1').href=a[3]}));
