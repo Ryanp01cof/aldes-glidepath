@@ -244,14 +244,37 @@ if(auto){timer=setInterval(()=>{if(!document.hidden)show(cur+1)},6000);L.addEven
 .stage .k2{border-left:5px solid var(--gold)}.stage .k2 h4{color:var(--gt)}
 .stage .k3 h4{color:var(--ink)}
 .nx{display:flex;gap:8px;margin-top:14px}.nx button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:0 16px}
+.nx{flex-wrap:wrap}.nx .sask{margin-left:auto;border-color:var(--gold);color:var(--gt)}
+.steps button{position:relative;transition:background .25s,border-color .25s,transform .2s}
+.steps button:hover{transform:translateY(-2px)}
+.steps button.done::after{content:"✓";position:absolute;top:8px;right:10px;font:700 13px Inter,sans-serif;color:var(--gt)}
+.steps button.done{border-color:var(--gold)}
+.jrow{display:flex;align-items:center;gap:14px;margin-top:12px}
+.jrow b{font:700 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gt);white-space:nowrap}
+.jrow .bar{flex:1;margin:0}
+.jrow button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:0 14px;min-height:40px;white-space:nowrap;font-size:14px}
+.jrow button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:560px){.jrow{flex-wrap:wrap}.jrow .bar{order:3;flex-basis:100%}}
+.stage{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stage{grid-template-columns:1fr}}
+.stage div{animation:stIn .3s ease both}.stage div:nth-child(2){animation-delay:.05s}.stage div:nth-child(3){animation-delay:.1s}.stage div:nth-child(4){animation-delay:.15s}
+@keyframes stIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage .k4{background:var(--navy);color:#fff;border-color:var(--navy)}.stage .k4 h4{color:var(--yel)}
+.stools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.stools a{border:1px solid var(--gold);color:var(--ink);border-radius:16px;padding:6px 12px;text-decoration:none;font-size:13.5px;background:var(--card);min-height:32px;display:inline-flex;align-items:center}
+.stools a:hover{background:var(--soft)}
+.stools a i{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px;display:inline-block}
+@media(prefers-reduced-motion:reduce){.stage div{animation:none}.steps button{transition:none}}
 </style>
 <section class="alt" id="how"><div class="w">
 <h2>How a sale runs, stage by stage</h2>
 <p class="lede">Choose a stage to see who leads, what Glidepath builds alongside, and what the owner gets. Every stage maps to the Aldes ten-step selling process.</p>
 <ol class="steps" role="tablist" aria-label="Sale stages" id="steps"></ol>
-<div class="bar" aria-hidden="true"><i id="sbar"></i></div>
+<div class="jrow"><b id="scount">Stage 1 of 6</b><div class="bar" aria-hidden="true"><i id="sbar"></i></div><button type="button" id="splay" aria-pressed="false">▶ Play the journey</button></div>
 <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
-<div class="nx"><button id="sprev">Previous</button><button id="snext">Next stage</button></div>
+<div class="stools" id="stools"></div>
+<div class="nx"><button id="sprev">Previous</button><button id="snext">Next stage</button><button type="button" id="sask" class="sask">Ask Peet &amp; Ryan about this stage</button></div>
 </div></section>
 
 <style>
@@ -518,13 +541,30 @@ const st=[["Consult & mandate","Aldes steps 1–3","Owner, objectives and market
 ["Qualify","Aldes step 6","Buyer profiles, NDAs, FICA, credit checks with consent and bidder approval; viewings arranged.","Prove. Strategic buyers added to the database; buyers’ questions answered quickly from the model.","Time spent only on buyers who can pay."],
 ["Negotiate & fund","Aldes steps 7–9","Letter of intent or agreement of sale, due diligence and the finance step, managed by Aldes.","Negotiate. The price defended to the buyer, their accountants and their lenders.","A deal that survives due diligence and gets funded."],
 ["Hand over","Aldes step 10","Stock take, lease cession, asset check, transfer and owner training.","Embed. The new owner can keep Glidepath through the first months of running it.","A clean exit, and a buyer set up to succeed."]];
-let si=0;
-$('steps').innerHTML=st.map((s,i)=>`<li><button role="tab" id="st${i}" aria-selected="${i===0}" data-i="${i}">${s[0]}<small>${s[1]}</small></button></li>`).join('');
-const drawS=()=>{document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-selected',i===si));const s=st[si];$('sbar').style.width=((si+1)/6*100)+'%';$('stage').innerHTML=`<div class="k1"><h4>Aldes leads</h4>${s[2]}</div><div class="k2"><h4>Glidepath builds</h4>${s[3]}</div><div class="k3"><h4>What the owner gets</h4>${s[4]}</div>`;$('sprev').disabled=si===0;$('snext').textContent=si===5?'Back to start':'Next stage'};
-$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){si=+b.dataset.i;drawS()}});
-$('sprev').addEventListener('click',()=>{if(si>0){si--;drawS()}});
-$('snext').addEventListener('click',()=>{si=si===5?0:si+1;drawS()});
-drawS();
+let si=0,splay=null;
+const you=["Share your goals, your timing and the last three years of accounts.","Agree the asking price, the reserve and the point where you would walk away.","Gather the documents for the data room, and keep trading strongly.","Make time for serious buyers’ questions and viewings.","Answer due diligence quickly, and keep the business steady.","Train the new owner and hand over the key relationships."];
+$('steps').innerHTML=st.map((s,i)=>`<li role="presentation"><button role="tab" id="st${i}" aria-selected="${i===0}" aria-controls="stage" data-i="${i}" tabindex="${i===0?0:-1}">${s[0]}<small>${s[1]}</small></button></li>`).join('');
+const toolsAt=i=>kit.flatMap(g=>g[1]).filter(x=>x[3].includes(i)).map(x=>x[0]);
+const drawS=()=>{document.querySelectorAll('#steps button').forEach((b,i)=>{b.setAttribute('aria-selected',i===si);b.tabIndex=i===si?0:-1;b.classList.toggle('done',i<si)});
+const s=st[si];$('sbar').style.width=((si+1)/6*100)+'%';$('scount').textContent=`Stage ${si+1} of 6`;
+$('stage').setAttribute('aria-labelledby','st'+si);
+$('stage').innerHTML=`<div class="k1"><h4>Aldes leads</h4>${s[2]}</div><div class="k2"><h4>Glidepath builds</h4>${s[3]}</div><div class="k4"><h4>What you do</h4>${you[si]}</div><div class="k3"><h4>What the owner gets</h4>${s[4]}</div>`;
+const tl=toolsAt(si);$('stools').innerHTML=tl.length?`<span>Glidepath tools at this stage:</span>`+tl.map(n=>`<a href="#pack" data-k="${si}"><i></i>${esc(n)}</a>`).join(''):'';
+$('sprev').disabled=si===0;$('snext').textContent=si===5?'Back to start':'Next stage'};
+const stopPlay=()=>{if(splay){clearInterval(splay);splay=null;$('splay').setAttribute('aria-pressed','false');$('splay').textContent='▶ Play the journey'}};
+const goS=i=>{si=(i+6)%6;drawS()};
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopPlay();goS(+b.dataset.i)}});
+$('steps').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();stopPlay();goS(si+k);$('st'+si).focus()}else if(e.key==='Home'||e.key==='End'){e.preventDefault();goS(e.key==='Home'?0:5);$('st'+si).focus()}});
+$('sprev').addEventListener('click',()=>{stopPlay();if(si>0)goS(si-1)});
+$('snext').addEventListener('click',()=>{stopPlay();goS(si===5?0:si+1)});
+$('splay').addEventListener('click',()=>{if(splay){stopPlay();return}
+$('splay').setAttribute('aria-pressed','true');$('splay').textContent='❚❚ Pause';if(si===5)goS(0);
+splay=setInterval(()=>{if(si===5){stopPlay();return}goS(si+1)},matchMedia('(prefers-reduced-motion: reduce)').matches?6000:4500)});
+$('sask').addEventListener('click',()=>{stopPlay();window.AldesGlidepathGuide?window.AldesGlidepathGuide.open():location.hash='contact'});
+$('stools').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();stopPlay();ks=+a.dataset.k;
+document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===ks));drawK();document.getElementById('pack').scrollIntoView({behavior:'smooth'})});
+{let x0=null;const el=$('stage');el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){stopPlay();goS(si+(dx<0?1:-1))}x0=null})}
+queueMicrotask(drawS);
 
 const q=[["Earnings","Is the profit real?","Gathers the accounts and the seller’s information, and manages disclosure behind the NDA.","Normalised earnings with evidence for every add-back, plus working capital and net debt. Aldes notes that many deals collapse because the seller cannot prove profit."],
 ["Price","Is it worth it?","A market-related valuation using extra earning potential, return on investment and payback period; property and plant valued.","A five-year model and valuation corridor: asking, target and walk-away, with earnings and asset routes side by side."],
