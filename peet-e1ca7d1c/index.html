@@ -233,18 +233,42 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 </style>
 <section class="alt" id="check"><div class="w">
 <h2>How ready is your business to sell?</h2>
-<p class="lede">Ten questions that buyers, banks and brokers ask. Each gap shows who closes it: Aldes, Glidepath, or both of us. Two minutes, and nothing leaves this page unless you choose to send it.</p>
+<p class="lede">Ten questions that buyers, banks and brokers ask. As you answer, your plan builds: what Aldes does, what Glidepath does, and what we do together. Two minutes, and nothing is sent unless you choose to.</p>
+<style>
+.rprog{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;color:var(--mute)}
+.rprog button{background:none;border:0;color:var(--blue,#1F5FBF);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:auto}
+.rq legend .tp{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A6A22;margin-bottom:2px}
+.rctx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;display:grid;gap:10px}
+.rctx-h{font-family:Montserrat,sans-serif}.rctx-h span{font:400 13px Inter,sans-serif;color:var(--mute)}
+.rctx label{display:grid;gap:4px;font-size:14px}
+.rctx select,.rctx input{font:15px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#16233F;min-height:44px}
+#plan h4{font:700 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+#plan ul{list-style:none;padding:0;margin:0}
+#plan li{font-size:14px;color:#d5deec;padding:6px 0;border-top:1px solid rgba(255,255,255,.1)}
+#plan li b{color:#fff}
+.who{display:inline-block;width:10px;height:10px;border-radius:50%}
+.who.A{background:#4E8BE6}.who.G{background:#E3B341}.who.T{background:linear-gradient(90deg,#4E8BE6 50%,#E3B341 50%)}
+.res .btn.b1{background:var(--yel,#FEC127);color:#0E1F3D}
+</style>
 <div class="rc">
+<div>
+<div class="rprog"><span id="prog">0 of 10 answered</span><button type="button" id="reset">Start again</button></div>
 <form class="rq" id="rq" aria-label="Readiness questions"></form>
+<div class="rctx">
+<b class="rctx-h">A little context <span>(optional, helps us reply properly)</span></b>
+<label>When might you sell?<select id="cx-when"><option value="">Choose</option><option>In the next 6 months</option><option>In 6 to 18 months</option><option>In 18 months or more</option><option>Just exploring</option></select></label>
+<label>What kind of business?<input id="cx-what" type="text" maxlength="80" placeholder="e.g. building supplies, logistics, a farm"></label>
+<label>Where is it?<select id="cx-where"><option value="">Choose</option><option>South Africa</option><option>Namibia</option><option>Elsewhere in Africa</option><option>Outside Africa</option></select></label>
+</div>
+</div>
 <div class="res" aria-live="polite">
 <div class="sc" id="score">0<small> / 20</small></div>
 <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
 <h3 id="band">Answer the questions to see your result</h3>
 <p id="bandtxt" style="color:#d5deec;font-size:15px">Each answer scores 2 for yes, 1 for partly and 0 for no.</p>
-<ul id="gaps"></ul>
-<div class="row"><button type="button" id="copy">Copy my result</button><a class="btn b2" id="mail" href="mailto:peetb@aldes.co.za,ryan@glidepathgrowth.com">Email it to us</a></div>
-<div class="note" id="copied">Peet: peetb@aldes.co.za · Ryan: ryan@glidepathgrowth.com</div>
-</div>
+<div id="plan"></div>
+<div class="row"><a class="btn b1" id="mail" href="mailto:peetb@aldes.co.za,ryan@glidepathgrowth.com">Send my plan to Peet and Ryan</a><button type="button" id="copy">Copy</button></div>
+<div class="note" id="copied">Nothing is sent until you choose to. Peet: peetb@aldes.co.za · Ryan: ryan@glidepathgrowth.com</div>
 </div>
 </div></section>
 
@@ -447,33 +471,45 @@ const drawQ=()=>{$('qlist').innerHTML=q.map((x,i)=>`<button role="tab" aria-sele
 $('qlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi=+b.dataset.i;drawQ();$('qlist').children[qi].focus()}});
 drawQ();
 
-const rq=[["profit","Can you prove your true profit? Statements, ledgers and bank all agree, with owner costs and once-offs shown separately.","Glidepath: tie statements, ledgers and bank into one set of numbers, with every add-back evidenced, so a buyer’s accountant accepts the profit."],
-["price","Do you know what your business is worth, and the range a serious buyer would pay?","Aldes: a free valuation. Glidepath: test the price from the buyer’s side, so the number you ask is one you can defend."],
-["buyers","Could you name the kinds of buyer most likely to pay the most, and why?","Together: a named buyer map. Aldes brings its registered buyers; Glidepath maps the strategic and cross-border buyers who would value what you have."],
-["room","If a buyer asked tomorrow, could you hand over a complete, organised set of documents?","Together: one data room, with every file read and tied back to the numbers before a buyer sees it."],
-["quiet","Can you sell without staff, customers or suppliers hearing too early?","Aldes: a quiet sale. Buyers are vetted and sign an NDA before they learn your name."],
-["owner","Would the business run well for a month without you?","Glidepath: managers, routines and written processes, so a buyer pays for a business, not a job."],
-["cust","Is no single customer more than a fifth of sales, or can you show why key customers will stay?","Glidepath: spread the customer risk, or evidence why key customers stay with the business."],
-["lease","Are the lease, licences and key contracts secure and transferable to a new owner?","Aldes: work with the landlord on a cession or new lease, and line up licences and contracts for transfer."],
-["bank","Could a buyer’s bank fund the deal on your numbers?","Glidepath: a bankable pack a lender can credit-approve. Banks fund proven cash flow, not goodwill."],
-["plan","Is there a plan a new owner could fund and follow for the first year?","Glidepath: a one-page plan and a first-months plan, so the buyer sees how the business grows after the sale."]];
-$('rq').innerHTML=rq.map(r=>`<fieldset><legend>${r[1]}</legend><div class="seg">${[["2","Yes"],["1","Partly"],["0","No"]].map(o=>`<label><input type="radio" name="${r[0]}" id="${r[0]}${o[0]}" value="${o[0]}"><span>${o[1]}</span></label>`).join('')}</div></fieldset>`).join('');
+const rq=[["profit","Profit","Can you prove your true profit? Statements, ledgers and bank all agree, with owner costs and once-offs shown separately.","G","One set of numbers: statements, ledgers and bank tied together, every add-back evidenced."],
+["price","Price","Do you know what your business is worth, and the range a serious buyer would pay?","T","A free Aldes valuation, tested from the buyer’s side by Glidepath, so the number you ask is one you can defend."],
+["buyers","Buyers","Could you name the kinds of buyer most likely to pay the most, and why?","T","A named buyer map: Aldes’s registered buyers, plus the strategic and cross-border buyers Glidepath maps."],
+["room","Data room","If a buyer asked tomorrow, could you hand over a complete, organised set of documents?","T","One data room, every file read and tied back to the numbers before a buyer sees it."],
+["quiet","Confidentiality","Can you sell without staff, customers or suppliers hearing too early?","A","A quiet sale: buyers vetted and under NDA before they learn your name."],
+["owner","Owner","Would the business run well for a month without you?","G","Managers, routines and written processes, so a buyer pays for a business, not a job."],
+["cust","Customers","Is no single customer more than a fifth of sales, or can you show why key customers will stay?","G","Spread the customer risk, or evidence why key customers stay."],
+["lease","Lease and contracts","Are the lease, licences and key contracts secure and transferable to a new owner?","A","Work with the landlord on a cession or new lease, and line up licences and contracts for transfer."],
+["bank","Funding","Could a buyer’s bank fund the deal on your numbers?","G","A bankable pack a lender can credit-approve. Banks fund proven cash flow, not goodwill."],
+["plan","The plan","Is there a plan a new owner could fund and follow for the first year?","G","A one-page plan and a first-months plan, so the buyer sees the growth after the sale."]];
+const WHO={A:"What Aldes does",G:"What Glidepath does",T:"What we do together"},ANS={"2":"Yes","1":"Partly","0":"No"},KEY='agReady';
+$('rq').innerHTML=rq.map(r=>`<fieldset><legend><span class="tp">${r[1]}</span>${r[2]}</legend><div class="seg">${[["2","Yes"],["1","Partly"],["0","No"]].map(o=>`<label><input type="radio" name="${r[0]}" id="${r[0]}${o[0]}" value="${o[0]}"><span>${o[1]}</span></label>`).join('')}</div></fieldset>`).join('');
+const cx=()=>({when:$('cx-when').value,what:$('cx-what').value.trim(),where:$('cx-where').value});
 let summary='';
-const drawR=()=>{let s=0,n=0,g=[];rq.forEach(r=>{const c=document.querySelector(`input[name=${r[0]}]:checked`);if(c){n++;s+=+c.value;if(c.value!=='2')g.push(r[2])}});
+const save=()=>{try{const a={};rq.forEach(r=>{const c=document.querySelector(`input[name=${r[0]}]:checked`);if(c)a[r[0]]=c.value});localStorage.setItem(KEY,JSON.stringify({a,c:cx()}))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;Object.entries(d.a||{}).forEach(([k,v])=>{const el=$(k+v);if(el)el.checked=true});if(d.c){$('cx-when').value=d.c.when||'';$('cx-what').value=d.c.what||'';$('cx-where').value=d.c.where||''}}catch(e){}};
+const drawR=()=>{let s=0,n=0;const gaps={A:[],G:[],T:[]},lines=[];
+rq.forEach(r=>{const c=document.querySelector(`input[name=${r[0]}]:checked`);if(c){n++;s+=+c.value;lines.push(`${r[1]}: ${ANS[c.value]}`);if(c.value!=='2')gaps[r[3]].push(r)}});
+$('prog').textContent=`${n} of 10 answered`;
 $('score').innerHTML=`${s}<small> / 20</small>`;$('meter').style.width=(s/20*100)+'%';
-let band,txt;
-if(!n){band='Answer the questions to see your result';txt='Each answer scores 2 for yes, 1 for partly and 0 for no.'}
-else if(n<10){band=`${n} of 10 answered`;txt='Keep going for your full result.'}
+const c=cx();let band,txt;
+if(!n){band='Answer the questions to see your result';txt='Each answer scores 2 for yes, 1 for partly and 0 for no. Your plan builds as you go.'}
+else if(n<10){band=`${n} of 10 answered`;txt='Keep going. Your plan builds as you answer.'}
 else if(s>=16){band='Ready for market';txt='Ask Peet for a free valuation. A Glidepath pack will help you hold the price through due diligence.'}
 else if(s>=10){band='Nearly there';txt='A few gaps a buyer will find. Close them before launch and you protect your price.'}
-else{band='Prepare first';txt='Selling now risks a lower price. Glidepath can help raise the value over the next 12 to 36 months, then Aldes takes it to market.'}
+else{band='Build the value first';txt='Selling now risks a lower price. Close these gaps over the next 12 to 36 months, then Aldes takes it to market.'}
+if(n===10&&s<16&&c.when==='In the next 6 months')txt+=' With a sale this soon, start with the gaps we close together.';
+if(n===10&&s<16&&c.when==='In 18 months or more')txt+=' You have time, and that is when value is built.';
 $('band').textContent=band;$('bandtxt').textContent=txt;
-$('gaps').innerHTML=g.slice(0,5).map(x=>`<li>${x}</li>`).join('');
-summary=`Sale readiness: ${s}/20 (${band}).`+(g.length?` Gaps: ${g.join(' ')}`:'');
-$('mail').href='mailto:peetb@aldes.co.za,ryan@glidepathgrowth.com?subject='+encodeURIComponent('Sale readiness check')+'&body='+encodeURIComponent(summary)};
-$('rq').addEventListener('change',drawR);$('rq').addEventListener('input',drawR);
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary||'Sale readiness: not answered yet.');$('copied').textContent='Copied. Paste it into an email to Peet or Ryan.'}catch(e){$('copied').textContent='Could not copy here. Peet: peetb@aldes.co.za · Ryan: ryan@glidepathgrowth.com'}});
-drawR();
+const any=gaps.A.length+gaps.G.length+gaps.T.length;
+$('plan').innerHTML=any?['T','A','G'].filter(k=>gaps[k].length).map(k=>`<h4><span class="who ${k}"></span>${WHO[k]}</h4><ul>${gaps[k].map(r=>`<li><b>${r[1]}.</b> ${r[4]}</li>`).join('')}</ul>`).join(''):(n===10?'<h4><span class="who T"></span>Your next step</h4><ul><li>No gaps flagged. Start with a free, confidential valuation with Peet.</li></ul>':'');
+const ctx=[c.when&&`Timing: ${c.when}`,c.what&&`Business: ${c.what}`,c.where&&`Where: ${c.where}`].filter(Boolean);
+summary=`Sale readiness: ${s}/20 (${band})\n`+(ctx.length?ctx.join('\n')+'\n':'')+`\nMy answers\n${lines.join('\n')}\n`+(any?`\nMy plan\n`+['T','A','G'].filter(k=>gaps[k].length).map(k=>`${WHO[k]}: ${gaps[k].map(r=>r[1]).join(', ')}`).join('\n'):'');
+$('mail').href='mailto:peetb@aldes.co.za,ryan@glidepathgrowth.com?subject='+encodeURIComponent('My sale readiness plan'+(c.what?` (${c.what})`:''))+'&body='+encodeURIComponent(summary);
+save()};
+['change','input'].forEach(e=>{$('rq').addEventListener(e,drawR);document.querySelector('.rctx').addEventListener(e,drawR)});
+$('reset').addEventListener('click',()=>{$('rq').reset();$('cx-when').value='';$('cx-what').value='';$('cx-where').value='';try{localStorage.removeItem(KEY)}catch(e){};drawR()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary||'Sale readiness: not answered yet.');$('copied').textContent='Copied. Paste it into an email or WhatsApp to Peet or Ryan.'}catch(e){$('copied').textContent='Could not copy here. Peet: peetb@aldes.co.za · Ryan: ryan@glidepathgrowth.com'}});
+load();drawR();
 
 const tg=[["stall","A listing that has stalled","Interest has never become a firm deal.",2],["dead","A deadline","Retirement, relocation, restructuring or an estate.",2],["spec","A specialist asset","Needs investors, operators or sector buyers.",1],["many","Several likely buyers","Competition would lift the price.",1],["conf","Confidentiality matters most","Staff, suppliers or customers must not know yet.",-2]];
 $('tog').innerHTML=tg.map(t=>`<label><input type="checkbox" id="t-${t[0]}" data-w="${t[3]}"><span><b>${t[1]}</b>${t[2]}</span></label>`).join('');
