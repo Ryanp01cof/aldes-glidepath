@@ -222,5 +222,40 @@
     document.body.appendChild(nudge);
   }, 15000);
 
+
+  // ---------- email safety net: if no email app opens, offer copy and WhatsApp ----------
+  (() => {
+    const css2 = `.mt-box{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1200;width:min(440px,calc(100vw - 24px));background:#fff;color:#16233F;border:2px solid #FEC127;border-radius:14px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(14,31,61,.35);font:15px/1.45 Inter,system-ui,sans-serif}
+    .mt-box b{font:800 16px Montserrat,system-ui,sans-serif;display:block;margin-bottom:4px}.mt-box p{margin:0 0 10px;color:#3A4558}
+    .mt-box code{background:#F5F7FA;border-radius:6px;padding:2px 6px;font:14px Inter,system-ui,sans-serif;user-select:all}
+    .mt-row{display:flex;flex-wrap:wrap;gap:8px}.mt-row button,.mt-row a{font:600 14px Inter,system-ui,sans-serif;border:1.5px solid #16233F;color:#16233F;background:#fff;border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none;min-height:42px;display:inline-flex;align-items:center}
+    .mt-row .g{background:#FEC127;border-color:#FEC127}.mt-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;cursor:pointer;color:#55627A;width:36px;height:36px}
+    .mt-row button:focus-visible,.mt-row a:focus-visible,.mt-x:focus-visible{outline:3px solid #FEC127;outline-offset:2px}`;
+    const s = document.createElement('style'); s.textContent = css2; document.head.appendChild(s);
+    let box = null;
+    const close = () => { if (box) { box.remove(); box = null; } };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
+      const href = a.getAttribute('href'); let left = false;
+      const mark = () => { left = true; };
+      window.addEventListener('blur', mark, { once: true }); document.addEventListener('visibilitychange', mark, { once: true });
+      setTimeout(() => {
+        window.removeEventListener('blur', mark); if (left || document.hidden) return;
+        const q = new URLSearchParams(href.split('?')[1] || ''); const to = decodeURIComponent(href.slice(7).split('?')[0]);
+        const text = (q.get('subject') ? q.get('subject') + '\n\n' : '') + (q.get('body') || '');
+        close(); box = document.createElement('div'); box.className = 'mt-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Email not opening?');
+        box.innerHTML = `<button type="button" class="mt-x" aria-label="Close">×</button><b>Email didn’t open?</b><p>No problem. Copy your message and send it from any email to <code>${to.split(',').join('</code> and <code>')}</code>, or WhatsApp Peet.</p>
+        <div class="mt-row"><button type="button" class="g" data-copy>Copy message</button><button type="button" data-copyto>Copy addresses</button><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi Peet (and Ryan), ' + text)}" target="_blank" rel="noopener">WhatsApp Peet</a></div>`;
+        document.body.appendChild(box); box.querySelector('[data-copy]').focus();
+        box.addEventListener('click', async ev => {
+          if (ev.target.closest('.mt-x')) return close();
+          const which = ev.target.closest('[data-copy]') ? text : ev.target.closest('[data-copyto]') ? to.split(',').join(', ') : null;
+          if (which === null) return;
+          try { await navigator.clipboard.writeText(which); ev.target.textContent = 'Copied'; } catch (err) { ev.target.textContent = 'Select the text above to copy'; }
+        });
+      }, 1200);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
   window.AldesGlidepathGuide = { open, close };
 })();
