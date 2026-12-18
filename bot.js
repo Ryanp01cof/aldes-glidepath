@@ -8,6 +8,7 @@
   const NAME = { P: 'Peet · Aldes', R: 'Ryan · Glidepath' };
   const MAIL = 'peetb@aldes.co.za,ryan@glidepathgrowth.com';
   const CAL = 'https://calendly.com/ryanpieters-za';
+  const WHATSAPP = '27762707844'; // Peet's mobile, already public on the site. Set to '' to hide the WhatsApp button.
   const page = location.pathname.includes('buy-a-business') ? 'buy' : location.pathname.includes('sell-your-business') ? 'sell' : 'home';
   const root = base; // site root for links
 
@@ -73,7 +74,7 @@
   .gb-launch{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;align-items:center;gap:10px;background:#0E1F3D;color:#fff;border:2px solid #FEC127;border-radius:40px;padding:6px 16px 6px 6px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(14,31,61,.35);transition:transform .2s}
   .gb-launch:hover{transform:translateY(-2px)}.gb-launch:focus-visible{outline:3px solid #FEC127;outline-offset:3px}
   .gb-faces{display:flex}.gb-faces img{width:38px!important;height:38px!important;max-width:none;margin:0;padding:0;border-radius:50%;object-fit:cover;border:2px solid #0E1F3D;background:#fff}
-  .gb-faces img+img{margin-left:-12px}
+  .gb-faces{gap:4px}
   .gb-faces .gb-fp{box-shadow:0 0 0 2px #1F5FBF}.gb-faces .gb-fr{box-shadow:0 0 0 2px #E3B341}
   .gb-dot{position:absolute;top:4px;left:40px;width:10px;height:10px;border-radius:50%;background:#3ED07A;border:2px solid #0E1F3D}
   .gb-nudge{position:fixed;right:20px;bottom:84px;z-index:1000;max-width:270px;background:#fff;color:#16233F;border-radius:14px 14px 4px 14px;padding:12px 34px 12px 14px;font:15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(14,31,61,.25);cursor:pointer;animation:gbIn .35s ease}
@@ -100,8 +101,10 @@
   .gb-opts button:hover,.gb-opts a:hover{background:#EEF3FC}
   .gb-opts .gold{background:#FEC127;border-color:#FEC127;color:#0E1F3D}.gb-opts .gold:hover{background:#f4b40f}
   .gb-opts .navy{background:#16233F;border-color:#16233F;color:#fff}
+  .gb-log:focus-visible{outline:3px solid #FEC127;outline-offset:-3px}
   .gb-opts button:focus-visible,.gb-opts a:focus-visible,.gb-head button:focus-visible{outline:3px solid #FEC127;outline-offset:2px}
-  .gb-note{font-size:12px;color:#6b7891;width:100%;margin-top:2px}
+  .gb-opts .wa{border-color:#128C4A;color:#0B6B37}.gb-opts .wa:hover{background:#EAF7EF}
+  .gb-note{font-size:12px;color:#55627A;width:100%;margin-top:2px}
   .gb-path{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gb-path span{font-size:12px;background:#EEF3FC;color:#16233F;border-radius:10px;padding:2px 8px}
   .gb-panel[hidden],.gb-launch[hidden]{display:none!important}
   @keyframes gbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -118,7 +121,7 @@
 
   const panel = el('div', { class: 'gb-panel', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Talk to Peet and Ryan', hidden: '' });
   panel.innerHTML = `<div class="gb-head">${faces}<div><b>Peet &amp; Ryan</b><small>Aldes × Glidepath · we read every message</small></div><button type="button" class="gb-re" aria-label="Start again" title="Start again">↺</button><button type="button" class="gb-x" aria-label="Close">×</button></div>
-  <div class="gb-log" role="log" aria-live="polite"></div><div class="gb-opts"></div>`;
+  <div class="gb-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div class="gb-opts"></div>`;
   document.body.appendChild(panel);
   const log = panel.querySelector('.gb-log'), opts = panel.querySelector('.gb-opts');
   new ResizeObserver(() => scroll()).observe(opts);
@@ -148,6 +151,12 @@
     const picks = path.map(k => N[k] && N[k]._picked).filter(Boolean);
     return `Hi Peet and Ryan,\n\nI used the guide on aldesglidepath.com.\n${tags.length ? '\n' + tags.join('\n') + '\n' : ''}\nMy choices: ${picks.join(' → ') || '(none)'}\n\nAbout me (optional):\nName:\nBusiness or what I’m looking for:\nCountry:\nBest way to reach me:\n`;
   };
+  const waText = () => {
+    const tags = path.map(k => N[k] && N[k].tag).filter(Boolean);
+    const picks = path.map(k => N[k] && N[k]._picked).filter(Boolean);
+    return `Hi Peet, I used the Aldes × Glidepath guide.${tags.length ? ' ' + tags.join(' · ') + '.' : ''} My choices: ${(picks.join(' → ') || '(none)').replace(/[.?!]$/, '')}. Please could you and Ryan get back to me?`;
+  };
+  const whatsapp = () => WHATSAPP ? `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener" class="wa"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="margin-right:6px"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp Peet</a>` : '';
   const mailto = subject => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
 
   function endOptions(cta) {
@@ -163,7 +172,7 @@
       adv: a('Introduce a client', mailto('Introducing a client'), 'gold') + a('Book 30 minutes with us', CAL, '', true),
       talk: a('Book 30 minutes with us', CAL, 'gold', true) + a('Email us both', mailto('A question for Peet and Ryan')),
     };
-    opts.innerHTML = live + (map[cta] || map.talk) + `<button type="button" data-go="start">Start again</button><span class="gb-note">Email opens with your choices filled in. Nothing is sent until you press send.</span>`;
+    opts.innerHTML = live + (map[cta] || map.talk) + whatsapp() + `<button type="button" data-go="start">Start again</button><span class="gb-note">Email and WhatsApp open with your choices filled in. Nothing is sent until you press send.</span>`;
   }
 
   async function go(key, label) {
