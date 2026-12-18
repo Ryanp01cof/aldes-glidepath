@@ -257,5 +257,18 @@
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
+
+  // ---------- keep the corner button off the questions and forms ----------
+  (() => {
+    const st2 = document.createElement('style');
+    st2.textContent = '.gb-launch.gb-away,.gb-nudge.gb-away{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;visibility:hidden}.gb-launch{transition:opacity .2s,transform .2s,visibility .2s}@media(prefers-reduced-motion:reduce){.gb-launch{transition:none}}';
+    document.head.appendChild(st2);
+    const zones = [...document.querySelectorAll('#check, #rq, .yp-ask, #askform, form, [data-no-guide]')];
+    if (!zones.length || !('IntersectionObserver' in window)) return;
+    const showing = new Set();
+    const apply = () => { const away = showing.size > 0; launch.classList.toggle('gb-away', away); launch.setAttribute('aria-hidden', away ? 'true' : 'false'); launch.tabIndex = away ? -1 : 0; const n = document.querySelector('.gb-nudge'); if (n) n.classList.toggle('gb-away', away); };
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? showing.add(e.target) : showing.delete(e.target)); apply(); }, { rootMargin: '-10% 0px -10% 0px' });
+    zones.forEach(z => io.observe(z));
+  })();
   window.AldesGlidepathGuide = { open, close };
 })();
