@@ -355,7 +355,7 @@ if(auto){timer=setInterval(()=>{if(!document.hidden)show(cur+1)},6000);L.addEven
 <h3 id="band">Answer the questions to see your result</h3>
 <p id="bandtxt" style="color:#d5deec;font-size:15px">Each answer scores 2 for yes, 1 for partly and 0 for no.</p>
 <div id="plan"></div>
-<div class="row"><a class="btn b1" id="mail" href="mailto:peetb@aldes.co.za,ryan@glidepathgrowth.com">Send my plan to Peet and Ryan</a><button type="button" id="copy">Copy</button></div>
+<div class="row"><a class="btn b1" href="your-plan/" id="seeplan">See my full plan</a><a class="btn b2" id="mail" href="mailto:peetb@aldes.co.za,ryan@glidepathgrowth.com">Send my plan to Peet and Ryan</a><button type="button" id="copy">Copy</button></div>
 <div class="note" id="copied">Nothing is sent until you choose to. Peet: peetb@aldes.co.za · Ryan: ryan@glidepathgrowth.com</div>
 </div>
 </div></section>
@@ -535,12 +535,12 @@ buy:["Buy a business with the numbers already tested.","Register with Aldes to s
 adv:["Your client’s sale, run properly and funded.","Accountants, attorneys, bankers and business-rescue practitioners: refer a client thinking of selling. They get the Aldes network and process, a bankable Glidepath pack, and you are kept informed throughout.","See how a sale runs","#how"]};
 document.querySelectorAll('.aud button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.aud button').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=aud[b.dataset.a];$('h1').textContent=a[0];$('lede').textContent=a[1];$('cta1').textContent=a[2];$('cta1').href=a[3]}));
 
-const st=[["Consult & mandate","Aldes steps 1–3","Owner, objectives and market. The mandate is signed, and Aldes advises auction or private treaty.","Listen. A first read of the accounts: what buyers will like, and what they will question.","A clear plan, a realistic timetable and one team from day one."],
-["Value & position","Aldes step 4","A market-related price on the Aldes three-prong method; reserve and method set; property and plant valued.","Map. Normalised earnings, working capital and net debt, and a defended price corridor for the business.","An asking price you can defend, with a walk-away point you know."],
-["Prepare & launch","Aldes step 5","A discreet campaign through the national network and database. No boards, no mass exposure.","Build. The model, information memorandum, teaser and an indexed data room.","Buyers see a professional pack, and serious ones move faster."],
-["Qualify","Aldes step 6","Buyer profiles, NDAs, FICA, credit checks with consent and bidder approval; viewings arranged.","Prove. Strategic buyers added to the database; buyers’ questions answered quickly from the model.","Time spent only on buyers who can pay."],
-["Negotiate & fund","Aldes steps 7–9","Letter of intent or agreement of sale, due diligence and the finance step, managed by Aldes.","Negotiate. The price defended to the buyer, their accountants and their lenders.","A deal that survives due diligence and gets funded."],
-["Hand over","Aldes step 10","Stock take, lease cession, asset check, transfer and owner training.","Embed. The new owner can keep Glidepath through the first months of running it.","A clean exit, and a buyer set up to succeed."]];
+const st=[["Consult & mandate","Aldes steps 1–3","Meets you, learns your goals and the market, and agrees the terms to sell. Advises whether an auction or a normal sale suits you best.","Listen. Reads your accounts the way a buyer would: what they will like, and what they will question.","A clear plan, a realistic timetable and one team from day one."],
+["Value & position","Aldes step 4","Values the business for free, and sets the asking price, the lowest price you would accept and how to sell.","Map. Works out your real profit, what the business owns and owes, and a price range you can defend.","An asking price you can defend, and you know your bottom line."],
+["Prepare & launch","Aldes step 5","Markets it quietly to Aldes’s list of buyers across the country. No boards, no adverts with your name.","Build. The numbers, a clear write-up of the business, a one-page summary for buyers and one tidy, private folder of documents.","Buyers see a professional pack, and serious ones move faster."],
+["Qualify","Aldes step 6","Checks out each buyer: who they are, that they have signed a confidentiality agreement and that they can pay. Arranges viewings.","Prove. Adds buyers who would especially value your business, and answers buyers’ questions quickly.","Your time goes only to buyers who can pay."],
+["Negotiate & fund","Aldes steps 7–9","Agrees the offer and the sale contract, and manages the buyer’s checks and their finance.","Negotiate. Defends the price with the buyer, their accountant and their bank.","A deal that survives the buyer’s checks and gets funded."],
+["Hand over","Aldes step 10","Counts the stock, transfers the lease and the assets, and arranges your handover training.","Embed. Helps the new owner run it well in the first months.","A clean exit, and a buyer set up to succeed."]];
 let si=0,splay=null;
 const you=["Share your goals, your timing and the last three years of accounts.","Agree the asking price, the reserve and the point where you would walk away.","Gather the documents for the data room, and keep trading strongly.","Make time for serious buyers’ questions and viewings.","Answer due diligence quickly, and keep the business steady.","Train the new owner and hand over the key relationships."];
 $('steps').innerHTML=st.map((s,i)=>`<li role="presentation"><button role="tab" id="st${i}" aria-selected="${i===0}" aria-controls="stage" data-i="${i}" tabindex="${i===0?0:-1}">${s[0]}<small>${s[1]}</small></button></li>`).join('');
@@ -566,25 +566,25 @@ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-press
 {let x0=null;const el=$('stage');el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){stopPlay();goS(si+(dx<0?1:-1))}x0=null})}
 queueMicrotask(drawS);
 
-const q=[["Earnings","Is the profit real?","Gathers the accounts and the seller’s information, and manages disclosure behind the NDA.","Normalised earnings with evidence for every add-back, plus working capital and net debt. Aldes notes that many deals collapse because the seller cannot prove profit."],
-["Price","Is it worth it?","A market-related valuation using extra earning potential, return on investment and payback period; property and plant valued.","A five-year model and valuation corridor: asking, target and walk-away, with earnings and asset routes side by side."],
-["Owner dependence","Will it run without them?","Agrees handover terms, the owner’s training period and the transfer of staff.","Maps the team and routines a buyer must fund beyond the owner, and writes the plan the next owner can run."],
-["Customers","Will they stay?","Matches the right buyer from a national database of pre-screened buyers.","Reviews customer and channel concentration, and adds a named map of strategic buyers."],
-["Risk & finance","Will a bank fund it?","Qualifies buyers, steers due diligence and manages the finance step.","A bankable pack, data room and risk and assumptions registers that a lender can credit-approve."]];
+const q=[["Earnings","Is the profit real?","Gathers your accounts and shares them only with buyers who have signed a confidentiality agreement.","Shows your real profit, with proof for every personal or once-off cost taken out. Aldes notes that many sales collapse because the seller cannot prove profit."],
+["Price","Is it worth it?","A market-related value based on what the business earns, the return to a buyer and how quickly it pays for itself. Property and equipment are valued too.","A five-year forecast and a price range: what to ask, what to aim for, and your bottom line."],
+["Owner dependence","Will it run without them?","Agrees the handover, your training period with the new owner and the transfer of staff.","Maps the team and routines a buyer needs beyond you, and writes the plan the next owner can follow."],
+["Customers","Will they stay?","Finds the right buyer from Aldes’s national list of checked buyers.","Checks you are not too reliant on a few customers, and lists the companies who would value your business most."],
+["Risk & finance","Will a bank fund it?","Checks buyers, guides the buyer’s checks and manages the finance step.","A pack of numbers and documents a buyer’s bank can approve a loan on."]];
 let qi=0;
 const drawQ=()=>{$('qlist').innerHTML=q.map((x,i)=>`<button role="tab" aria-selected="${i===qi}" data-i="${i}">${x[0]}<small>${x[1]}</small></button>`).join('');const x=q[qi];$('qpane').innerHTML=`<h3>${x[1]}</h3><div><h4 style="color:var(--bt)">Aldes</h4>${x[2]}</div><div><h4 style="color:var(--gt)">Glidepath adds</h4>${x[3]}</div>`};
 $('qlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi=+b.dataset.i;drawQ();$('qlist').children[qi].focus()}});
 drawQ();
 
-const rq=[["profit","Profit","Can you prove your true profit? Statements, ledgers and bank all agree, with owner costs and once-offs shown separately.","G","One set of numbers: statements, ledgers and bank tied together, every add-back evidenced."],
+const rq=[["profit","Profit","Can you prove your true profit? Your accounts, books and bank statements agree, and personal or once-off costs are shown separately.","G","One set of numbers: your accounts, books and bank all agreeing, with proof for every personal or once-off cost."],
 ["price","Price","Do you know what your business is worth, and the range a serious buyer would pay?","T","A free Aldes valuation, tested from the buyer’s side by Glidepath, so the number you ask is one you can defend."],
 ["buyers","Buyers","Could you name the kinds of buyer most likely to pay the most, and why?","T","A named buyer map: Aldes’s registered buyers, plus the strategic and cross-border buyers Glidepath maps."],
-["room","Data room","If a buyer asked tomorrow, could you hand over a complete, organised set of documents?","T","One data room, every file read and tied back to the numbers before a buyer sees it."],
+["room","Data room","If a buyer asked tomorrow, could you hand over a complete, organised set of documents?","T","One tidy, private folder of documents, every file checked against the numbers before a buyer sees it."],
 ["quiet","Confidentiality","Can you sell without staff, customers or suppliers hearing too early?","A","A quiet sale: buyers vetted and under NDA before they learn your name."],
 ["owner","Owner","Would the business run well for a month without you?","G","Managers, routines and written processes, so a buyer pays for a business, not a job."],
 ["cust","Customers","Is no single customer more than a fifth of sales, or can you show why key customers will stay?","G","Spread the customer risk, or evidence why key customers stay."],
-["lease","Lease and contracts","Are the lease, licences and key contracts secure and transferable to a new owner?","A","Work with the landlord on a cession or new lease, and line up licences and contracts for transfer."],
-["bank","Funding","Could a buyer’s bank fund the deal on your numbers?","G","A bankable pack a lender can credit-approve. Banks fund proven cash flow, not goodwill."],
+["lease","Lease and contracts","Are the lease, licences and key contracts secure and transferable to a new owner?","A","Work with the landlord to transfer the lease or sign a new one, and line up licences and contracts for the new owner."],
+["bank","Funding","Could a buyer’s bank fund the deal on your numbers?","G","A pack of numbers a buyer’s bank can approve a loan on. Banks lend on proven cash flow, not on a business’s name or reputation."],
 ["plan","The plan","Is there a plan a new owner could fund and follow for the first year?","G","A one-page plan and a first-months plan, so the buyer sees the growth after the sale."]];
 const WHO={A:"What Aldes does",G:"What Glidepath does",T:"What we do together"},ANS={"2":"Yes","1":"Partly","0":"No"},KEY='agReady';
 $('rq').innerHTML=rq.map(r=>`<fieldset><legend><span class="tp">${r[1]}</span>${r[2]}</legend><div class="seg">${[["2","Yes"],["1","Partly"],["0","No"]].map(o=>`<label><input type="radio" name="${r[0]}" id="${r[0]}${o[0]}" value="${o[0]}"><span>${o[1]}</span></label>`).join('')}</div></fieldset>`).join('');
@@ -639,5 +639,6 @@ drawK();
 }
 </script>
 <script src="bot.js" defer></script>
+<script src="glossary.js" defer></script>
 </body>
 </html>

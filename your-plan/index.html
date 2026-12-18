@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your plan | Aldes × Glidepath</title>
+<meta name="description" content="Your personal next steps for selling or buying a business, from Aldes and Glidepath.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.yp{padding:36px 0 64px;display:grid;gap:22px}
+.yp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.yp-card h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px}
+.yp-card>p{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.yp-sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--navy);color:#fff;border:0}
+.yp-sum .sc{font:800 64px Montserrat,sans-serif;color:var(--yel);line-height:1}.yp-sum .sc small{font-size:22px;color:#b8c3d8}
+.yp-sum h2{color:#fff}.yp-sum p{color:#d5deec;margin:0}
+.yp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.yp-tags span{font-size:13px;background:rgba(255,255,255,.12);border-radius:12px;padding:3px 10px;color:#fff}
+@media(max-width:560px){.yp-sum{grid-template-columns:1fr;gap:10px}}
+.yp-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:n}
+.yp-steps li{counter-increment:n;border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 64px;position:relative}
+.yp-steps li::before{content:counter(n);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#16233F;display:grid;place-items:center;font:800 16px Montserrat,sans-serif}
+.yp-steps h3{margin:0 0 4px;font-size:18px}
+.yp-steps p{margin:4px 0;max-width:70ch}
+.yp-steps .why{color:var(--mute);font-size:15px}
+.yp-steps .do{font-weight:600}
+.yp-steps .by{display:inline-block;margin-top:6px;font:700 12px Montserrat,sans-serif;border-radius:12px;padding:3px 10px}
+.by.A{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--bt)}.by.G{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gt)}.by.T{background:var(--navy);color:#fff}
+.yp-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.yp-time{grid-template-columns:1fr}}
+.yp-time div{border-top:4px solid var(--gold);background:var(--soft);border-radius:10px;padding:14px}
+.yp-time b{display:block;font:700 13px Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gt);margin-bottom:4px}
+.yp-docs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+@media(max-width:640px){.yp-docs{grid-template-columns:1fr}}
+.yp-docs label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.yp-docs input{width:20px;height:20px;margin-top:3px;accent-color:#1F5FBF;flex:none}
+.yp-docs input:checked+span{text-decoration:line-through;color:var(--mute)}
+.yp-prog{font-size:14px;color:var(--mute);margin-top:10px}
+.yp-form{display:grid;gap:12px;max-width:640px}
+.yp-form label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.yp-form input,.yp-form textarea,.yp-form select{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px}
+.yp-form textarea{min-height:110px;resize:vertical}
+.yp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.yp-row{grid-template-columns:1fr}}
+.yp-consent{display:flex!important;grid-template-columns:none;gap:10px;font-weight:400!important;font-size:14px!important;color:var(--mute)}
+.yp-consent input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.yp-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.yp-actions button,.yp-actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid light-dark(var(--navy),#8ea3c4);background:transparent;color:var(--ink)}
+.yp-actions .go{background:var(--yel);border-color:var(--yel);color:#16233F}
+.yp-actions .wa{border-color:#128C4A;color:light-dark(#0B6B37,#5fd394);background:transparent}
+.yp-status{font-size:15px;min-height:1.4em}.yp-status.ok{color:light-dark(#0B6B37,#5fd394)}.yp-status.err{color:light-dark(#A12A2A,#ff9a9a)}
+.yp-empty{text-align:center;padding:36px 24px}
+.yp-empty .btn{margin:10px 6px 0}
+.yp-people{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.yp-people img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.yp-people .p1{box-shadow:0 0 0 3px #1F5FBF}.yp-people .p2{box-shadow:0 0 0 3px #E3B341}
+.hp{position:absolute;left:-9999px}
+@media print{.nav,.hero .btn,.yp-ask,.yp-actions,.gb-launch,.gb-nudge,.cta{display:none!important}.yp-card{break-inside:avoid;border-color:#ccc}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="w">
+<a class="mark" href="../" aria-label="Aldes and Glidepath, home"><img src="../img/aldes-white.png" alt="Aldes" height="46" style="height:46px;margin:6px 0"><i>×</i><img src="../img/glidepath.svg" alt="Glidepath Consulting" height="34" style="height:34px"></a>
+<nav aria-label="Main"><a href="../sell-your-business/">Sell a business</a><a href="../buy-a-business/">Buy a business</a><a href="../#check">Readiness check</a><a href="./" aria-current="page">Your plan</a></nav>
+</div></header>
+
+<header class="hero"><div class="w">
+<div class="crumb"><a href="../">Home</a> › Your plan</div>
+<h1>Your plan</h1>
+<p>Built from your answers, in plain English: what to do next, who helps, and what to start gathering. It stays on your device until you choose to send it.</p>
+<div class="yp-people" style="margin-top:14px"><img class="p1" src="../img/peet.png" alt="Peet Brits, Aldes"><img class="p2" src="../img/ryan.webp" alt="Ryan Pieters, Glidepath"><span style="color:#d5deec;font-size:15px">Peet (Aldes) and Ryan (Glidepath) read every plan that is sent to them.</span></div>
+</div></header>
+
+<main class="w yp" id="yp"></main>
+
+<footer class="foot"><div class="w">Aldes Business Brokers, Aldes Auctions and Glidepath Consulting are separate businesses working in partnership; each is appointed on its own terms. Glidepath™ Consulting is a trading name of Glidepath Pieters Group LLC, Georgia, USA. Your answers stay in your browser unless you send them. <a href="../" style="color:inherit">Home</a></div></footer>
+
+<script>
+(() => {
+/* ---- Live sending: set LIVE_ENDPOINT once a form service is switched on (see note in the hand-over). Empty = open the visitor's email app instead. ---- */
+const LIVE_ENDPOINT = '';
+const LIVE_CC = 'ryan@glidepathgrowth.com';
+const MAIL = 'peetb@aldes.co.za,ryan@glidepathgrowth.com', WA = '27762707844', CAL = 'https://calendly.com/ryanpieters-za';
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get = (k, store = localStorage) => { try { return JSON.parse(store.getItem(k) || 'null'); } catch (e) { return null; } };
+const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const ready = get('agReady'), guide = get('agGuideSummary');
+const Q = { // id: [topic, who, why it matters, what to do this month, weight]
+  profit: ['Prove your real profit', 'G', 'Buyers and banks pay for profit they can check. Many sales collapse because the seller cannot prove profit.', 'Pull together three years of accounts and this year’s figures, and list any personal or once-off costs the business pays.', 10],
+  bank: ['Make it easy for a bank to lend', 'G', 'Most buyers borrow. Banks lend on proven cash flow, not on a business’s name.', 'Start with clean monthly figures and bank statements that match them. We build the pack a bank needs.', 9],
+  price: ['Know what it is worth', 'T', 'Ask too much and buyers walk away; ask too little and you leave money on the table.', 'Book a free valuation. We test the number from a buyer’s side, so you can defend it.', 8],
+  room: ['Get your documents in one place', 'T', 'Buyers trust a business that answers questions quickly. Missing papers cost time and price.', 'Use the checklist below to start one private folder. Tick items off as you go.', 7],
+  owner: ['Make the business run without you', 'G', 'If everything depends on you, a buyer is buying a job, and will pay less for it.', 'Write down the three things only you do, and who could do each of them.', 6],
+  cust: ['Spread your customer risk', 'G', 'If one customer is a big share of sales, a buyer worries about losing them.', 'List your top ten customers and their share of sales. We help you show why they will stay.', 5],
+  lease: ['Secure the lease and contracts', 'A', 'A buyer needs the premises, licences and key contracts to carry on after the sale.', 'Check how long your lease runs and whether it can be transferred. Aldes speaks to the landlord with you.', 4],
+  buyers: ['Know who would pay the most', 'T', 'The best price comes from the right buyers competing, not just the first one to call.', 'Think of competitors, suppliers or customers who would gain from owning your business. We build the full list.', 3],
+  quiet: ['Keep the sale confidential', 'A', 'News that a business is for sale can unsettle staff, customers and suppliers.', 'Decide who must not know yet. Aldes only shares your name after a buyer signs a confidentiality agreement.', 2],
+  plan: ['Give the next owner a plan', 'G', 'Buyers pay more when they can see how the business grows after the sale.', 'Write one page: where the business is going and the three things that would grow it. We help you sharpen it.', 1],
+};
+const WHO = { A: 'Aldes helps with this', G: 'Glidepath helps with this', T: 'We do this together' };
+const ANS = { '2': 'Yes', '1': 'Partly', '0': 'No' };
+const DOCS = ['Last three years of financial statements', 'This year’s monthly figures (management accounts)', 'Twelve months of bank statements', 'Tax returns and VAT returns', 'The lease, and any renewal letters', 'Licences and permits', 'List of equipment and vehicles, with any finance owed', 'Stock list at cost, with supplier invoices', 'Staff list, contracts and pay', 'Top ten customers and their share of sales', 'Key supplier agreements', 'A short history of the business'];
+
+const main = $('#yp');
+const answered = ready && ready.a ? Object.keys(ready.a).length : 0;
+const c = (ready && ready.c) || {};
+
+if (!answered && !(guide && guide.picks && guide.picks.length)) {
+  main.innerHTML = `<div class="yp-card yp-empty"><h2>Let’s build your plan</h2><p style="margin:8px auto 0;max-width:52ch">Answer ten quick questions, or let Peet and Ryan guide you. It takes about two minutes, and your plan appears here.</p>
+  <a class="btn b1" href="../#check">Take the two-minute check</a><a class="btn" style="border:2px solid light-dark(var(--navy),#8ea3c4);color:var(--ink)" href="#" data-open-guide>Ask Peet &amp; Ryan</a></div>` + askCard();
+} else {
+  let s = 0; const gaps = [];
+  if (ready && ready.a) Object.entries(ready.a).forEach(([k, v]) => { s += +v; if (v !== '2' && Q[k]) gaps.push([k, +v]); });
+  gaps.sort((x, y) => x[1] - y[1] || Q[y[0]][4] - Q[x[0]][4]);
+  const band = !answered ? 'Your starting point' : answered < 10 ? `${answered} of 10 questions answered` : s >= 16 ? 'Ready for market' : s >= 10 ? 'Nearly there' : 'Build the value first';
+  const line = !answered ? 'From your chat with Peet and Ryan. Take the two-minute check for a fuller plan.' : s >= 16 ? 'You are in good shape. The next step is a free valuation.' : s >= 10 ? 'A few gaps a buyer would find. Close them and you protect your price.' : 'Selling now could cost you on price. These steps raise the value first.';
+  const tags = [c.when && `Timing: ${c.when}`, c.what && `Business: ${c.what}`, c.where && `Where: ${c.where}`, ...((guide && guide.tags) || [])].filter(Boolean);
+  const top = gaps.slice(0, 3);
+  const timing = c.when || (guide && (guide.tags || []).find(t => t.startsWith('Timing'))) || '';
+  const T = /6 months/.test(timing) && !/18/.test(timing) ? [['This month', 'Free valuation, and start your document folder.'], ['Next four to six weeks', 'We build the numbers, the write-up and the buyer list.'], ['Then', 'Aldes takes it quietly to market.']]
+          : /6 to 18/.test(timing) ? [['Next three months', 'Close your biggest gaps, starting with the steps above.'], ['Then', 'Free valuation, and we build the pack.'], ['When you are ready', 'Aldes takes it quietly to market.']]
+          : [['This year', 'Build value: profit you can prove, and a team that runs without you.'], ['Every six months', 'Re-take the check and watch your score climb.'], ['When the time is right', 'A free valuation, then Aldes takes it to market.']];
+
+  main.innerHTML = `
+  <section class="yp-card yp-sum" aria-label="Your result">${answered ? `<div class="sc">${s}<small> / 20</small></div>` : ''}<div><h2>${band}</h2><p>${line}</p>${tags.length ? `<div class="yp-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></section>
+
+  <section class="yp-card"><h2>${top.length ? 'Your next steps' : 'Your next step'}</h2><p>${top.length ? 'Starting with what matters most to a buyer.' : 'No gaps flagged in your answers.'}</p>
+  <ol class="yp-steps">${top.length ? top.map(([k, v]) => { const q = Q[k]; return `<li><h3>${q[0]}</h3><p class="why">${q[2]}</p><p class="do">This month: ${q[3]}</p><span class="by ${q[1]}">${WHO[q[1]]}</span>${v === 0 ? ' <span class="by T" style="background:#A12A2A">Start here</span>' : ''}</li>`; }).join('')
+   : `<li><h3>Get a free valuation</h3><p class="why">Know your number before you decide anything.</p><p class="do">Send us this plan, and we will arrange it.</p><span class="by T">We do this together</span></li>`}</ol>
+  ${gaps.length > 3 ? `<p class="yp-prog">Also worth a look: ${gaps.slice(3).map(([k]) => Q[k][0].toLowerCase()).join(', ')}.</p>` : ''}
+  ${answered < 10 ? `<p class="yp-prog"><a href="../#check">Finish the check</a> for a fuller plan.</p>` : ''}</section>
+
+  <section class="yp-card"><h2>Your timeline</h2><p>A rough guide based on ${timing ? 'your timing' : 'a typical sale'}. Every business is different.</p>
+  <div class="yp-time">${T.map(t => `<div><b>${t[0]}</b>${t[1]}</div>`).join('')}</div></section>
+
+  <section class="yp-card"><h2>What to start gathering</h2><p>Tick things off as you find them. Your ticks are saved on this device.</p>
+  <ul class="yp-docs">${DOCS.map((d, i) => `<li><label><input type="checkbox" data-doc="${i}"><span>${d}</span></label></li>`).join('')}</ul>
+  <p class="yp-prog" id="docprog"></p></section>` + askCard(true);
+
+  const saved = get('agDocs') || {};
+  main.querySelectorAll('[data-doc]').forEach(b => { b.checked = !!saved[b.dataset.doc]; });
+  const prog = () => { const n = main.querySelectorAll('[data-doc]:checked').length; $('#docprog').textContent = `${n} of ${DOCS.length} gathered.`; };
+  main.addEventListener('change', e => { if (e.target.matches('[data-doc]')) { const v = {}; main.querySelectorAll('[data-doc]').forEach(b => v[b.dataset.doc] = b.checked); set('agDocs', v); prog(); } });
+  prog();
+}
+
+function askCard(withPlan) {
+  return `<section class="yp-card yp-ask" id="ask"><h2>${withPlan ? 'Send your plan, or ask us anything' : 'Ask us anything'}</h2>
+  <p>${withPlan ? 'Peet and Ryan will look at your plan and come back to you.' : 'No question is too small.'} Leave a phone number or email so we can reply.</p>
+  <form class="yp-form" id="askform" novalidate>
+  <div class="yp-row"><label>Your name<input name="name" autocomplete="name" required></label><label>Email or phone<input name="contact" autocomplete="email" required></label></div>
+  <label>Your question or message<textarea name="message" placeholder="${withPlan ? 'Anything you would like us to know (optional)' : 'For example: what is my business worth, and how long would a sale take?'}"></textarea></label>
+  <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="yp-consent"><input type="checkbox" name="consent" required><span>I agree that Aldes and Glidepath may use these details to reply to me about this enquiry, and for nothing else.</span></label>
+  <div class="yp-actions"><button type="submit" class="go">${withPlan ? 'Send my plan to Peet &amp; Ryan' : 'Send my question'}</button><a class="wa" href="#" id="wa">WhatsApp Peet</a><a href="${CAL}" target="_blank" rel="noopener">Book 30 minutes</a>${withPlan ? '<button type="button" id="print">Save or print</button>' : ''}</div>
+  <p class="yp-status" id="status" role="status" aria-live="polite"></p>
+  </form></section>`;
+}
+
+const planText = () => {
+  const lines = ['My plan from aldesglidepath.com'];
+  if (ready && ready.a) { let s = 0; Object.values(ready.a).forEach(v => s += +v); lines.push(`Readiness: ${s}/20`); }
+  if (c.when) lines.push(`Timing: ${c.when}`); if (c.what) lines.push(`Business: ${c.what}`); if (c.where) lines.push(`Where: ${c.where}`);
+  if (guide && guide.picks && guide.picks.length) lines.push(`Guide choices: ${guide.picks.join(' → ')}`);
+  if (ready && ready.a) lines.push('Answers: ' + Object.entries(ready.a).map(([k, v]) => `${Q[k] ? Q[k][0] : k}: ${ANS[v]}`).join('; '));
+  return lines.join('\n');
+};
+
+const form = $('#askform'), status = $('#status');
+const values = () => Object.fromEntries(new FormData(form).entries());
+const compose = v => `${v.message ? v.message + '\n\n' : ''}${planText()}\n\nName: ${v.name || ''}\nContact: ${v.contact || ''}`;
+$('#wa').addEventListener('click', e => { const v = values(); e.currentTarget.href = `https://wa.me/${WA}?text=${encodeURIComponent('Hi Peet (and Ryan), ' + compose(v))}`; e.currentTarget.target = '_blank'; e.currentTarget.rel = 'noopener'; });
+const pr = $('#print'); if (pr) pr.addEventListener('click', () => print());
+form.addEventListener('submit', async e => {
+  e.preventDefault(); const v = values();
+  if (v._honey) return;
+  if (!v.name || !v.contact) { status.className = 'yp-status err'; status.textContent = 'Please add your name and an email or phone number, so we can reply.'; (v.name ? form.contact : form.name).focus(); return; }
+  if (!v.consent) { status.className = 'yp-status err'; status.textContent = 'Please tick the box to let us reply to you.'; form.consent.focus(); return; }
+  const body = compose(v);
+  if (!LIVE_ENDPOINT) { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('My plan: ' + v.name)}&body=${encodeURIComponent(body)}`; status.className = 'yp-status'; status.textContent = 'Your email app should open with everything filled in. Press send there.'; return; }
+  status.className = 'yp-status'; status.textContent = 'Sending…';
+  try {
+    const r = await fetch(LIVE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: `New enquiry from aldesglidepath.com: ${v.name}`, _cc: LIVE_CC, _template: 'box', name: v.name, contact: v.contact, message: body }) });
+    if (!r.ok) throw new Error(r.status);
+    status.className = 'yp-status ok'; status.textContent = `Thank you, ${v.name}. Peet and Ryan have your message and will come back to you.`; form.reset();
+  } catch (err) {
+    status.className = 'yp-status err'; status.innerHTML = `That didn’t send. Please <a href="mailto:${MAIL}?subject=${encodeURIComponent('My plan: ' + v.name)}&body=${encodeURIComponent(body)}">email us instead</a>, or use WhatsApp.`;
+  }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-open-guide]')) { e.preventDefault(); window.AldesGlidepathGuide ? AldesGlidepathGuide.open() : location.href = '../'; } });
+})();
+</script>
+<script src="../bot.js" defer></script>
+<script src="../glossary.js" defer></script>
+</body>
+</html>
