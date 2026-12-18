@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--navy:#16233F;--deep:#0E1F3D;--blue:#1F5FBF;--gold:#E3B341;--yel:#FEC127;--bg:light-dark(#ffffff,#0b1426);--soft:light-dark(#F5F7FA,#101c33);--line:light-dark(#DFE6F2,#24344f);--ink:light-dark(#16233F,#e8edf5);--mute:light-dark(#4F5A6E,#a9b4c7);--card:light-dark(#ffffff,#13203a);--bt:light-dark(#174A96,#8db3f0);--gt:light-dark(#8A6A22,#E3B341)}
+:root{color-scheme:light dark;--navy:#16233F;--deep:#0E1F3D;--blue:#1F5FBF;--gold:#E3B341;--yel:#FEC127;--bg:#ffffff;--soft:#F5F7FA;--line:#DFE6F2;--ink:#16233F;--mute:#4F5A6E;--card:#ffffff;--bt:#174A96;--gt:#8A6A22}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -38,6 +38,8 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 .b1{background:var(--yel);color:#16233F}.b2{border-color:rgba(255,255,255,.4);color:#fff}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1426;--soft:#101c33;--line:#24344f;--ink:#e8edf5;--mute:#a9b4c7;--card:#13203a;--bt:#8db3f0;--gt:#E3B341}}
+:root[data-theme=dark]{--bg:#0b1426;--soft:#101c33;--line:#24344f;--ink:#e8edf5;--mute:#a9b4c7;--card:#13203a;--bt:#8db3f0;--gt:#E3B341}
 </style>
 </head>
 <body>
@@ -324,8 +326,8 @@ if(auto){timer=setInterval(()=>{if(!document.hidden)show(cur+1)},6000);L.addEven
 <p class="lede">Ten questions that buyers, banks and brokers ask. As you answer, your plan builds: what Aldes does, what Glidepath does, and what we do together. Two minutes, and nothing is sent unless you choose to.</p>
 <style>
 .rprog{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;color:var(--mute)}
-.rprog button{background:none;border:0;color:var(--blue,#1F5FBF);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:auto}
-.rq legend .tp{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A6A22;margin-bottom:2px}
+.rprog button{background:none;border:0;color:var(--bt);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:auto}
+.rq legend .tp{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gt);margin-bottom:2px}
 .rctx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;display:grid;gap:10px}
 .rctx-h{font-family:Montserrat,sans-serif}.rctx-h span{font:400 13px Inter,sans-serif;color:var(--mute)}
 .rctx label{display:grid;gap:4px;font-size:14px}
@@ -631,14 +633,14 @@ const kit=[["See the opportunity",[["Market maturity scan","How big and how deve
 const esc=s=>s.replace(/&/g,'&amp;');
 let ks=-1;
 $('chips').innerHTML=['All tools',...st.map(s=>s[0])].map((n,i)=>`<button aria-pressed="${i===0}" data-i="${i-1}">${esc(n)}</button>`).join('');
-const drawK=()=>{$('kit').innerHTML=kit.map(g=>`<section><h3>${g[0]}</h3>${g[1].map(x=>{const on=ks<0||x[3].includes(ks);return `<div class="tool ${ks<0?'':on?'on':'dim'}"><b>${esc(x[0])}${x[2]?'<i title="In every sale pack" aria-label="In every sale pack"></i>':''}</b>${x[1]}</div>`}).join('')}</section>`).join('');document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===ks))};
+const drawK=()=>{$('kit').innerHTML=kit.map(g=>`<section><h3>${g[0]}</h3>${g[1].map(x=>{const on=ks<0||x[3].includes(ks);return `<div class="tool ${ks<0?'':on?'on':'dim'}"><b>${esc(x[0])}${x[2]?'<i role="img" title="In every sale pack" aria-label="In every sale pack"></i>':''}</b>${x[1]}</div>`}).join('')}</section>`).join('');document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===ks))};
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ks=+b.dataset.i;drawK()}});
 drawK();
 
 
 }
 </script>
-<script src="bot.js?v=3" defer></script>
-<script src="glossary.js?v=3" defer></script>
+<script src="bot.js?v=4" defer></script>
+<script src="glossary.js?v=4" defer></script>
 </body>
 </html>

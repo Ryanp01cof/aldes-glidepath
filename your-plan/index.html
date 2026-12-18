@@ -48,16 +48,17 @@
 .yp-consent{display:flex!important;grid-template-columns:none;gap:10px;font-weight:400!important;font-size:14px!important;color:var(--mute)}
 .yp-consent input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
 .yp-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.yp-actions button,.yp-actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid light-dark(var(--navy),#8ea3c4);background:transparent;color:var(--ink)}
+.yp-actions button,.yp-actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--ybtn,var(--navy));background:transparent;color:var(--ink)}
 .yp-actions .go{background:var(--yel);border-color:var(--yel);color:#16233F}
-.yp-actions .wa{border-color:#128C4A;color:light-dark(#0B6B37,#5fd394);background:transparent}
-.yp-status{font-size:15px;min-height:1.4em}.yp-status.ok{color:light-dark(#0B6B37,#5fd394)}.yp-status.err{color:light-dark(#A12A2A,#ff9a9a)}
+.yp-actions .wa{border-color:#128C4A;color:var(--wag,#0B6B37);background:transparent}
+.yp-status{font-size:15px;min-height:1.4em}.yp-status.ok{color:var(--wag,#0B6B37)}.yp-status.err{color:var(--errc,#A12A2A)}
 .yp-empty{text-align:center;padding:36px 24px}
 .yp-empty .btn{margin:10px 6px 0}
 .yp-people{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .yp-people img{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .yp-people .p1{box-shadow:0 0 0 3px #1F5FBF}.yp-people .p2{box-shadow:0 0 0 3px #E3B341}
 .hp{position:absolute;left:-9999px}
+@media (prefers-color-scheme:dark){:root{--ybtn:#8ea3c4;--wag:#5fd394;--errc:#ff9a9a}}
 @media print{.nav,.hero .btn,.yp-ask,.yp-actions,.gb-launch,.gb-nudge,.cta{display:none!important}.yp-card{break-inside:avoid;border-color:#ccc}body{background:#fff;color:#000}}
 </style>
 </head>
@@ -112,7 +113,7 @@ const c = (ready && ready.c) || {};
 
 if (!answered && !(guide && guide.picks && guide.picks.length)) {
   main.innerHTML = `<div class="yp-card yp-empty"><h2>Let’s build your plan</h2><p style="margin:8px auto 0;max-width:52ch">Answer ten quick questions, or let Peet and Ryan guide you. It takes about two minutes, and your plan appears here.</p>
-  <a class="btn b1" href="../#check">Take the two-minute check</a><a class="btn" style="border:2px solid light-dark(var(--navy),#8ea3c4);color:var(--ink)" href="#" data-open-guide>Ask Peet &amp; Ryan</a></div>` + askCard();
+  <a class="btn b1" href="../#check">Take the two-minute check</a><a class="btn" style="border:2px solid var(--ybtn,var(--navy));color:var(--ink)" href="#" data-open-guide>Ask Peet &amp; Ryan</a></div>` + askCard();
 } else {
   let s = 0; const gaps = [];
   if (ready && ready.a) Object.entries(ready.a).forEach(([k, v]) => { s += +v; if (v !== '2' && Q[k]) gaps.push([k, +v]); });
@@ -195,7 +196,7 @@ form.addEventListener('submit', async e => {
 document.addEventListener('click', e => { if (e.target.closest('[data-open-guide]')) { e.preventDefault(); window.AldesGlidepathGuide ? AldesGlidepathGuide.open() : location.href = '../'; } });
 })();
 </script>
-<script src="../bot.js?v=3" defer></script>
-<script src="../glossary.js?v=3" defer></script>
+<script src="../bot.js?v=4" defer></script>
+<script src="../glossary.js?v=4" defer></script>
 </body>
 </html>
