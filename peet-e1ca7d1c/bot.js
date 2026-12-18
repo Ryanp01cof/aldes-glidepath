@@ -25,13 +25,13 @@
       options: [['The best possible price', 'sell_price'], ['Keeping it quiet', 'sell_quiet'], ['A buyer who can actually pay', 'sell_fund'], ['Selling at auction, on a date', 'sell_auction']] },
     sell_mid: { tag: 'Timing: 6 to 18 months', says: [['R', 'That’s a good window. There’s time to close the gaps a buyer would use to cut your price.'], ['P', 'What matters most to you?']],
       options: [['The best possible price', 'sell_price'], ['Keeping it quiet', 'sell_quiet'], ['A buyer who can actually pay', 'sell_fund'], ['Selling at auction, on a date', 'sell_auction']] },
-    sell_price: { tag: 'Priority: best price', says: [['P', 'Price comes from competition and from proof. Aldes puts your business in front of serious buyers.'], ['R', 'And Glidepath makes the profit provable: one set of numbers, every add-back evidenced. A buyer pays for what they can test.'], ['P', 'Where are you with your numbers?']],
+    sell_price: { tag: 'Priority: best price', says: [['P', 'Price comes from competition and from proof. Aldes puts your business in front of serious buyers.'], ['R', 'And Glidepath makes the profit provable: one set of numbers, with proof for every personal or once-off cost. A buyer pays for what they can check.'], ['P', 'Where are you with your numbers?']],
       options: [['Clean, and my accountant would sign them', 'end_valuation'], ['Messy, or the profit is hard to show', 'end_numbers'], ['Not sure', 'end_check']] },
-    sell_quiet: { tag: 'Priority: confidentiality', says: [['P', 'That’s how Aldes works by default. Buyers are vetted and sign an NDA before they learn your name. No boards, no mass exposure.'], ['R', 'Behind the scenes, Glidepath builds one organised data room, so you answer questions once, privately, not ten times in public.']],
+    sell_quiet: { tag: 'Priority: confidentiality', says: [['P', 'That’s how Aldes works by default. Buyers are vetted and sign an NDA before they learn your name. No boards, no mass exposure.'], ['R', 'Behind the scenes, Glidepath builds one tidy, private folder of documents, so you answer questions once, not ten times.']],
       options: [['Good. What’s the first step?', 'end_valuation'], ['How will staff find out?', 'faq_staff']] },
-    sell_fund: { tag: 'Priority: a funded buyer', says: [['R', 'Most sales that fail, fail at the bank. Banks fund proven cash flow, not goodwill.'], ['R', 'Glidepath builds a bankable pack: numbers a buyer’s lender can credit-approve.'], ['P', 'And Aldes checks proof of funds on its premium buyers before they meet you.']],
-      options: [['Let’s get the price right first', 'end_valuation'], ['Tell me about the bankable pack', 'end_numbers']] },
-    sell_auction: { tag: 'Priority: auction', says: [['P', 'Aldes Auctions runs a focused campaign of about six weeks from instruction to auction day. Buyers compete on the day, and the highest bid is confirmed.'], ['R', 'Glidepath builds the bidder’s pack, so bidders can bid with confidence instead of discounting for risk.'], ['P', 'An auction suits some sales better than others. Want to see which route fits yours?']],
+    sell_fund: { tag: 'Priority: a funded buyer', says: [['R', 'Most sales that fail, fail at the bank. Banks lend on proven cash flow, not on a business’s name.'], ['R', 'Glidepath builds a pack of numbers the buyer’s bank can approve a loan on.'], ['P', 'And Aldes checks proof of funds on its premium buyers before they meet you.']],
+      options: [['Let’s get the price right first', 'end_valuation'], ['Tell me about the bank pack', 'end_numbers']] },
+    sell_auction: { tag: 'Priority: auction', says: [['P', 'Aldes Auctions runs a focused campaign of about six weeks from instruction to auction day. Buyers compete on the day, and the highest bid is confirmed.'], ['R', 'Glidepath builds the pack bidders read, so they bid with confidence instead of knocking the price down for risk.'], ['P', 'An auction suits some sales better than others. Want to see which route fits yours?']],
       options: [['Yes, compare the routes', 'end_route'], ['I’m sure. What’s next?', 'end_valuation']] },
 
     // NOT YET
@@ -45,13 +45,13 @@
     buy_add: { tag: 'Buyer: adding to a business', says: [['R', 'Then the real value is what the two businesses do together: routes, customers and costs. Glidepath maps that before you offer, so you don’t overpay for synergies you can’t deliver.'], ['P', 'How will you fund it?']], options: [['Mostly cash', 'buy_cash'], ['With a bank loan', 'buy_bank'], ['Not sure yet', 'buy_bank']] },
     buy_abroad: { tag: 'Buyer: investor or from abroad', says: [['R', 'Four things need more care across borders: how money comes in and goes out, approvals, due diligence at a distance, and who runs it day to day.'], ['P', 'Aldes has buyers and businesses across South Africa and Namibia, and we work with investors wherever they are.']], options: [['Read the cross-border guide', 'end_buyguide'], ['Tell you what I’m looking for', 'end_buy']] },
     buy_cash: { tag: 'Funding: cash', says: [['P', 'That makes you a strong buyer. Register with Aldes and you get exclusive businesses before they go online.'], ['R', 'And before you offer, test the numbers. Cash buyers carry all the risk themselves.']], options: [['Tell you what I’m looking for', 'end_buy'], ['Read the buyer’s guide', 'end_buyguide']] },
-    buy_bank: { tag: 'Funding: bank or not sure', says: [['R', 'Then the deal lives or dies on the bank. Banks fund cash flow, not goodwill.'], ['R', 'Glidepath builds a buyer’s finance pack: the numbers and the plan your bank needs to say yes.']], options: [['Tell you what I’m looking for', 'end_buy'], ['Read the buyer’s guide', 'end_buyguide']] },
+    buy_bank: { tag: 'Funding: bank or not sure', says: [['R', 'Then the deal lives or dies on the bank. Banks lend on cash flow, not on a business’s name.'], ['R', 'Glidepath builds a finance pack: the numbers and the plan your bank needs to say yes.']], options: [['Tell you what I’m looking for', 'end_buy'], ['Read the buyer’s guide', 'end_buyguide']] },
 
     // ADVISER
-    adv: { tag: 'Adviser', says: [['P', 'Thank you. An adviser who knows the owner is often the best person to start the conversation.'], ['R', 'Your client gets the Aldes network and process plus a bankable Glidepath pack, and you’re kept informed throughout.']], options: [['Introduce a client', 'end_adv'], ['Talk it through first', 'end_talk']] },
+    adv: { tag: 'Adviser', says: [['P', 'Thank you. An adviser who knows the owner is often the best person to start the conversation.'], ['R', 'Your client gets the Aldes network and process plus a Glidepath pack a bank can lend on, and you’re kept informed throughout.']], options: [['Introduce a client', 'end_adv'], ['Talk it through first', 'end_talk']] },
 
     // FAQ
-    faq: { says: [['P', 'Ask away. Here are the questions owners ask us most:']],
+    faq: { says: [['P', 'Ask away. Here are the questions owners often ask:']],
       options: [['How is my business valued?', 'faq_value'], ['Auction or private treaty?', 'end_route'], ['Will my staff find out?', 'faq_staff'], ['What does it cost?', 'faq_cost'], ['How long does a sale take?', 'faq_time'], ['Something else', 'end_talk']] },
     faq_value: { says: [['P', 'Aldes uses a three-prong method that looks at the business from three angles to land on a market-related price.'], ['R', 'Glidepath then tests that price from the buyer’s side: what they can prove, fund and pay back. That’s the number that holds.']], options: [['Get a free valuation', 'end_valuation'], ['Another question', 'faq']] },
     faq_staff: { says: [['P', 'Not from us. Buyers sign an NDA before they learn your name, and viewings are arranged discreetly.'], ['R', 'When it is time to tell your team, we help you plan how and when.']], options: [['What’s the first step?', 'end_valuation'], ['Another question', 'faq']] },
@@ -172,7 +172,7 @@
       adv: a('Introduce a client', mailto('Introducing a client'), 'gold') + a('Book 30 minutes with us', CAL, '', true),
       talk: a('Book 30 minutes with us', CAL, 'gold', true) + a('Email us both', mailto('A question for Peet and Ryan')),
     };
-    opts.innerHTML = live + (map[cta] || map.talk) + whatsapp() + `<button type="button" data-go="start">Start again</button><span class="gb-note">Email and WhatsApp open with your choices filled in. Nothing is sent until you press send.</span>`;
+    opts.innerHTML = live + (map[cta] || map.talk) + a('See my plan', root + 'your-plan/', 'navy') + whatsapp() + `<button type="button" data-go="start">Start again</button><span class="gb-note">Email and WhatsApp open with your choices filled in. Nothing is sent until you press send.</span>`;
   }
 
   async function go(key, label) {
@@ -180,6 +180,7 @@
     const node = N[key]; if (!node) return;
     if (label) { const prev = path[path.length - 1]; if (prev && N[prev]) N[prev]._picked = label; you(label); }
     path.push(key); store.set(path.map(k => [k, N[k] && N[k]._picked || null]));
+    try { localStorage.setItem('agGuideSummary', JSON.stringify({ tags: path.map(k => N[k] && N[k].tag).filter(Boolean), picks: path.map(k => N[k] && N[k]._picked).filter(Boolean), at: Date.now() })); } catch (e) {}
     if (node.end) {
       await speak([[node.end.who, node.end.text]]);
       endOptions(node.end.cta);
