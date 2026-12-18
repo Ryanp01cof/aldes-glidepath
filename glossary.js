@@ -28,7 +28,7 @@
   ];
   const re = new RegExp('\\b(' + G.map(g => g[0]).join('|') + ')\\b', 'i');
   const defOf = w => { const lw = w.toLowerCase(); const hit = G.find(g => new RegExp('^' + g[0] + '$', 'i').test(lw)); return hit && hit[1]; };
-  const SKIP = 'script,style,button,a,nav,header,h1,h2,h3,h4,label,legend,select,input,textarea,.term,.gb-panel,.gb-launch,.gb-nudge,[role=tab],code,small,.tool b';
+  const SKIP = 'script,style,button,a,nav,header,h1,h2,h3,h4,summary,details>summary,label,legend,select,input,textarea,th,.term,.gb-panel,.gb-launch,.gb-nudge,[role=tab],code,small,.tool b';
 
   const css = `.term{all:unset;cursor:help;border-bottom:1.5px dotted currentColor;position:relative;display:inline}
   .term:focus-visible{outline:2px solid #FEC127;outline-offset:2px;border-radius:2px}
@@ -51,7 +51,7 @@
 
   const wrap = scope => {
     const seen = new Set([...scope.querySelectorAll('.term')].map(t => t.textContent.toLowerCase()));
-    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, { acceptNode: n => (!n.nodeValue.trim() || n.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, { acceptNode: n => (!n.nodeValue.trim() || n.parentElement.closest(SKIP) || /flex|grid/.test(getComputedStyle(n.parentElement).display)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
       const m = node.nodeValue.match(re); if (!m) continue;
