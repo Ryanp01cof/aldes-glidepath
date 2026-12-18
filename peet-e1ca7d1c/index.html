@@ -82,9 +82,41 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 @media(max-width:560px){.lane{grid-template-columns:repeat(3,minmax(0,1fr))}.lane>span{grid-column:1/-1}}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.15)}
 .stats div{padding:16px 14px 0 0;color:#b8c3d8;font-size:14px}
-.stats b{display:block;font:800 30px Montserrat,sans-serif;color:var(--yel)}
+.stats b{display:block;font:800 clamp(20px,2vw,28px) Montserrat,sans-serif;color:var(--yel)}
+.stats{column-gap:18px;grid-column:1/-1}
 .stats div:last-child b{color:var(--gold)}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.lhint{color:#9fb0cc;font-size:13px;margin:-4px 0 10px}
+.lanes .lane{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lanes .lane>span{grid-column:1/-1}
+.lane button{min-height:58px!important}
+.lane button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:8px;padding:10px 12px;font:15px/1.3 Inter,sans-serif;color:#fff;min-height:64px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,opacity .2s}
+.la button{background:#182A55;border:1.5px solid #3A5BA8}
+.lg button{background:#2E2E2E;border:1.5px solid #8A6A22}
+.lane button:hover{transform:translateY(-2px)}
+.lane button:focus-visible{outline:3px solid #FEC127;outline-offset:2px}
+.lanes.live .lane button{opacity:.55}
+.lanes.live .lane button.on{opacity:1}
+.la button.on{background:#1F5FBF;border-color:#7FA8F0;box-shadow:0 0 0 3px rgba(31,95,191,.35)}
+.lg button.on{background:#5A4615;border-color:#E3B341;box-shadow:0 0 0 3px rgba(227,179,65,.3)}
+.lane button small{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.06em;color:#9fb0cc;margin-bottom:2px}
+.lane button.on small{color:#FEC127}
+.stg{margin-top:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px}
+.stg-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.stg-top b{font:700 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FEC127}
+.stg-top button{all:unset;cursor:pointer;width:36px;height:36px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:20px;margin-left:6px}
+.stg-top button:focus-visible{outline:3px solid #FEC127}
+.stg-row{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.stg-row i{font:700 12px Montserrat,sans-serif;font-style:normal;letter-spacing:.04em;padding-top:2px}
+.stg-row.a i{color:#7FA8F0}.stg-row.g i{color:#E3B341}.stg-row.y i{color:#fff}
+.stg-row p{margin:0;color:#d5deec;font-size:14.5px;line-height:1.45}
+.stg-row.y p{color:#fff;font-weight:600}
+.stg-bar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:8px;overflow:hidden}
+.stg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1F5FBF,#FEC127)}
+.stg-bar i.run{animation:stgbar 6s linear forwards}
+@keyframes stgbar{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.lane button{transition:none}.stg-bar{display:none}}
 </style>
 <section class="hero" id="top"><div class="w">
 <div>
@@ -97,8 +129,16 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 </div>
 <div class="lanes" aria-label="The joint sale journey">
 <h3>One sale, two specialists, six stages</h3>
-<div class="lane la"><span>Aldes</span><div>Mandate</div><div>Price &amp; method</div><div>Discreet launch</div><div>Qualify buyers</div><div>Negotiate &amp; fund</div><div>Hand over</div></div>
-<div class="lane lg"><span>Glidepath</span><div>Listen</div><div>Map</div><div>Build</div><div>Prove</div><div>Negotiate</div><div>Embed</div></div>
+<p class="lhint">Tap a stage to see who does what.</p>
+<div class="lane la" role="group" aria-label="Aldes stages"><span>Aldes</span></div>
+<div class="lane lg" role="group" aria-label="Glidepath stages"><span>Glidepath</span></div>
+<div class="stg" aria-live="polite">
+<div class="stg-top"><b id="stg-n">Stage 1 of 6</b><span><button type="button" id="stg-prev" aria-label="Previous stage">‹</button><button type="button" id="stg-next" aria-label="Next stage">›</button></span></div>
+<div class="stg-row a"><i>Aldes</i><p id="stg-a"></p></div>
+<div class="stg-row g"><i>Glidepath</i><p id="stg-g"></p></div>
+<div class="stg-row y"><i>You get</i><p id="stg-y"></p></div>
+<div class="stg-bar" aria-hidden="true"><i id="stg-bar"></i></div>
+</div>
 <div class="end"><span>From first conversation to transfer</span><b>Sold, and funded</b></div>
 </div>
 </div>
@@ -106,6 +146,31 @@ button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;cur
 <div><b>Free</b>no-obligation valuation: know your number first</div><div><b>Quiet</b>buyers sign an NDA before they learn your name</div><div><b>Serious</b>buyers vetted before they meet you</div><div><b>Proven</b>numbers a buyer’s bank can credit-approve</div><div><b>Yours</b>one team beside you, first call to handover</div>
 </div></div>
 </section>
+<script>
+{
+const ST=[
+["Mandate","Listen","Agrees the mandate with you, under strict confidentiality.","Listens first: your goals, your timing, and what you want life to look like after the sale.","One team and one plan from the first conversation."],
+["Price &amp; method","Map","Values the business free, and chooses the right route: private treaty or auction.","Maps the numbers and the likely buyers: who would pay the most, and why.","A price you can defend, and the right way to market."],
+["Discreet launch","Build","Runs a quiet campaign to its registered buyers. No one learns your name before signing an NDA.","Builds the pack behind the sale: a bankable model, the memorandum and one organised data room.","A quiet launch, with answers ready before buyers ask."],
+["Qualify buyers","Prove","Vets every buyer, checks proof of funds and manages viewings.","Proves the numbers in due diligence, with every figure tied back to its source.","Serious buyers only, and numbers that hold up."],
+["Negotiate &amp; fund","Negotiate","Negotiates the offers, the terms and the conditions of sale.","Backs the price with evidence and gives the buyer’s bank a pack it can credit-approve.","A price that survives the buyer’s accountant and their bank."],
+["Hand over","Embed","Steers the deal through signature to transfer.","Puts the plan to work with the new owner in the first months.","Sold, funded, and a handover that holds."]];
+const L=document.querySelector('.lanes'),la=L.querySelector('.la'),lg=L.querySelector('.lg'),$=i=>document.getElementById(i);
+ST.forEach((s,i)=>{la.insertAdjacentHTML('beforeend',`<button type="button" data-s="${i}" aria-pressed="false"><small>${i+1}</small>${s[0]}</button>`);lg.insertAdjacentHTML('beforeend',`<button type="button" data-s="${i}" aria-pressed="false"><small>${i+1}</small>${s[1]}</button>`)});
+let cur=0,timer=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=i=>{cur=(i+6)%6;const s=ST[cur];L.classList.add('live');
+L.querySelectorAll('.lane button').forEach(b=>{const on=+b.dataset.s===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+$('stg-n').textContent=`Stage ${cur+1} of 6`;$('stg-a').innerHTML=s[2];$('stg-g').innerHTML=s[3];$('stg-y').innerHTML=s[4];
+const bar=$('stg-bar');bar.classList.remove('run');void bar.offsetWidth;if(auto)bar.classList.add('run')};
+const stop=()=>{auto=false;clearInterval(timer);$('stg-bar').classList.remove('run')};
+L.addEventListener('click',e=>{const b=e.target.closest('.lane button');if(b){stop();show(+b.dataset.s)}});
+$('stg-prev').addEventListener('click',()=>{stop();show(cur-1)});$('stg-next').addEventListener('click',()=>{stop();show(cur+1)});
+L.addEventListener('keydown',e=>{if(!e.target.closest('.lane button'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stop();show(cur+(e.key==='ArrowRight'?1:-1));L.querySelector(`.${e.target.closest('.lane').classList.contains('la')?'la':'lg'} button[data-s="${cur}"]`).focus()}});
+show(0);
+if(auto){timer=setInterval(()=>{if(!document.hidden)show(cur+1)},6000);L.addEventListener('mouseenter',()=>clearInterval(timer),{once:false});L.addEventListener('mouseleave',()=>{if(auto){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)show(cur+1)},6000)}})}
+}
+</script>
+
 
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
